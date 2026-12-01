@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scotland recreated in video games</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 25px;
+        color: #222;
+    }
+
+    h1, h2 {
+        margin-bottom: 12px;
+    }
+
+    /* Map container */
+    .map-container {
+        position: relative;
+        width: 100%;
+        margin: 25px auto;
+    }
+
+    .map-image {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* Game markers */
+    .game-marker {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        width: 54px;
+        height: 54px;
+        padding: 4px;
+        border: 3px solid white;
+        border-radius: 50%;
+        background: white;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0005;
+        transition: transform 0.25s ease, width 0.25s ease,
+                    height 0.25s ease, box-shadow 0.25s ease;
+        z-index: 1;
+    }
+
+    .game-marker img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .game-marker:hover {
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .game-marker.active {
+        width: 76px;
+        height: 76px;
+        border: 4px solid #246b9e;
+        z-index: 2;
+        box-shadow: 0 4px 14px #0007;
+    }
+
+    /* Selected game description */
+    .game-description {
+        display: none;
+        margin: 20px 0;
+        padding: 20px;
+        background: #f1f4f6;
+        border-left: 5px solid #246b9e;
+        border-radius: 5px;
+    }
+
+    .game-description.visible {
+        display: block;
+    }
+
+    /* Game sections */
+    .game-section {
+        display: none;
+        margin-top: 35px;
+        padding-top: 20px;
+        border-top: 1px solid #ddd;
+    }
+
+    .game-section.visible {
+        display: block;
+        animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .game-section img {
+        max-width: 100%;
+        height: auto;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Scotland recreated in video games</h1>
+<p>Explore how video games recreate Scottish locations and landscapes.
+Select a marker to discover more about each game.</p>
+
+<!-- INTERACTIVE MAP -->
+<div class="map-container">
+
+    <img
+        src="images/scotland-map.png"
+        alt="Map of Scotland"
+        class="map-image"
+    >
+
+    <!-- Forza Horizon 4 -->
+    <button class="game-marker"
+        style="left: 62%; top: 68%;"
+        data-game="forza"
+        data-title="Forza Horizon 4"
+        data-description="Explore how Forza Horizon 4 recreates Edinburgh and the surrounding Scottish countryside."
+        aria-label="Show Forza Horizon 4 information"
+        aria-pressed="false">
+        <img src="images/forza-icon.png" alt="">
+    </button>
+
+    <!-- A Highland Song -->
+    <button class="game-marker"
+        style="left: 48%; top: 34%;"
+        data-game="highland"
+        data-title="A Highland Song"
+        data-description="Discover how A Highland Song creates a fictionalised version of the Scottish Highlands."
+        aria-label="Show A Highland Song information"
+        aria-pressed="false">
+        <img src="images/highland-song-icon.png" alt="">
+    </button>
+
+    <!-- Uncharted 4 -->
+    <button class="game-marker"
+        style="left: 51%; top: 43%;"
+        data-game="uncharted"
+        data-title="Uncharted 4: A Thief's End"
+        data-description="Examine the Scottish setting in Uncharted 4 and its visual similarities to real locations."
+        aria-label="Show Uncharted 4 information"
+        aria-pressed="false">
+        <img src="images/uncharted-icon.png" alt="">
+    </button>
+
+    <!-- Silent Hill: Townfall -->
+    <button class="game-marker"
+        style="left: 70%; top: 59%;"
+        data-game="townfall"
+        data-title="Silent Hill: Townfall"
+        data-description="Explore the influence of Fife's coastal towns on Silent Hill: Townfall."
+        aria-label="Show Silent Hill Townfall information"
+        aria-pressed="false">
+        <img src="images/townfall-icon.png" alt="">
+    </button>
+
+</div>
+
+<!-- DESCRIPTION THAT CHANGES WHEN A MARKER IS CLICKED -->
+<div class="game-description" id="game-description" aria-live="polite">
+    <h2 id="description-title"></h2>
+    <p id="description-text"></p>
+</div>
+
+<!-- FORZA SECTION -->
+<section class="game-section" id="forza">
+    <h2>Forza Horizon 4 – Edinburgh and the Scottish countryside</h2>
+
+    <p>
+        Add your analysis of how Forza Horizon 4 represents
+        Edinburgh and the surrounding landscape here.
+    </p>
+
+    <h3>Real location compared with the game</h3>
+
+    <img src="screenshots/forza-edinburgh.png"
+         alt="Forza Horizon 4 screenshot">
+
+    <!-- Add a Flourish or Datawrapper visualisation here -->
+</section>
+
+<!-- A HIGHLAND SONG SECTION -->
+<section class="game-section" id="highland">
+    <h2>A Highland Song – The Scottish Highlands</h2>
+
+    <p>
+        Add your analysis of the game's fictionalised Highland
+        landscape, including its terrain, scenery and cultural references.
+    </p>
+</section>
+
+<!-- UNCHARTED SECTION -->
+<section class="game-section" id="uncharted">
+    <h2>Uncharted 4 – Scotland</h2>
+
+    <p>
+        Examine the game's Scottish environments and compare
+        their appearance with real-world locations.
+    </p>
+</section>
+
+<!-- SILENT HILL SECTION -->
+<section class="game-section" id="townfall">
+    <h2>Silent Hill: Townfall – Fife coastline</h2>
+
+    <p>
+        Examine the influence of Fife's coastal towns and how
+        these environments are represented in the game.
+    </p>
+</section>
+
+<script>
+    const markers = document.querySelectorAll(".game-marker");
+    const description = document.getElementById("game-description");
+    const descriptionTitle = document.getElementById("description-title");
+    const descriptionText = document.getElementById("description-text");
+    const sections = document.querySelectorAll(".game-section");
+
+    markers.forEach(marker => {
+        marker.addEventListener("click", () => {
+
+            // Remove the selected state from all markers
+            markers.forEach(item => {
+                item.classList.remove("active");
+                item.setAttribute("aria-pressed", "false");
+            });
+
+            // Enlarge the selected marker
+            marker.classList.add("active");
+            marker.setAttribute("aria-pressed", "true");
+
+            // Update the description
+            descriptionTitle.textContent = marker.dataset.title;
+            descriptionText.textContent = marker.dataset.description;
+            description.classList.add("visible");
+
+            // Hide all game sections
+            sections.forEach(section => {
+                section.classList.remove("visible");
+            });
+
+            // Reveal the selected game's section
+            const selectedSection = document.getElementById(
+                marker.dataset.game
+            );
+
+            selectedSection.classList.add("visible");
+        });
+    });
+</script>
+
+</body>
+</html>
