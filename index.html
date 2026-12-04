@@ -7,14 +7,14 @@
 
 <title>Exploring Scotland through the worlds of video games</title>
 
-<!-- Fonts -->
+<!-- FONTS -->
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
-/* -------------------------
+/* =========================
    GENERAL STYLING
-------------------------- */
+========================= */
 
 * {
     box-sizing: border-box;
@@ -39,9 +39,9 @@ p {
 }
 
 
-/* -------------------------
+/* =========================
    OPENING SECTION
-------------------------- */
+========================= */
 
 .opening {
     background: #5870ae;
@@ -62,6 +62,8 @@ h1 {
     margin: 0 0 25px;
 }
 
+/* HEADER IMAGE */
+
 .header-image {
     display: block;
     width: 100%;
@@ -69,6 +71,8 @@ h1 {
     margin: 25px 0;
     border-radius: 5px;
 }
+
+/* INTRODUCTION */
 
 .standfirst {
     font-family: 'Playfair Display', serif;
@@ -85,9 +89,9 @@ h1 {
 }
 
 
-/* -------------------------
-   FULL-WIDTH MAP
-------------------------- */
+/* =========================
+   INTERACTIVE MAP
+========================= */
 
 .map-container {
     position: relative;
@@ -102,56 +106,117 @@ h1 {
     height: auto;
 }
 
-/* Game markers */
+
+/* =========================
+   GAME MARKERS
+========================= */
 
 .game-marker {
     position: absolute;
     transform: translate(-50%, -50%);
-    width: clamp(42px, 4vw, 58px);
-    height: clamp(42px, 4vw, 58px);
-    padding: 4px;
-    border: 3px solid white;
+
+    width: 76px;
+    height: 76px;
+
+    padding: 7px;
+    border: 4px solid #F4EBDD;
     border-radius: 50%;
-    background: white;
+
+    background: #F4EBDD;
     cursor: pointer;
-    box-shadow: 0 2px 8px #0007;
-    transition: transform 0.25s ease,
-                width 0.25s ease,
-                height 0.25s ease,
-                box-shadow 0.25s ease;
+
+    box-shadow: 0 3px 10px #0008;
+
+    transition:
+        transform 0.25s ease,
+        width 0.25s ease,
+        height 0.25s ease,
+        box-shadow 0.25s ease;
+
     z-index: 2;
 }
 
+/* GAME ICON IMAGES */
+
 .game-marker img {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
+    object-fit: contain;
+    border-radius: 0;
 }
+
+/* HOVER EFFECT */
 
 .game-marker:hover {
     transform: translate(-50%, -50%) scale(1.12);
 }
 
+/* SELECTED MARKER */
+
 .game-marker.active {
-    width: 105px;
-    height: 105px;
+    width: 115px;
+    height: 115px;
+
     border: 5px solid #F4EBDD;
+
     box-shadow: 0 6px 20px #000b;
-    z-index: 3;
+
+    z-index: 5;
 }
 
 
-/* -------------------------
+/* =========================
+   MARKER TITLES
+========================= */
+
+.marker-label {
+    position: absolute;
+
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: max-content;
+    max-width: 220px;
+
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+
+    color: #F4EBDD;
+
+    text-align: right;
+    white-space: nowrap;
+
+    -webkit-text-stroke: 0.5px #172033;
+
+    text-shadow:
+        -2px -2px 2px #172033,
+         2px -2px 2px #172033,
+        -2px  2px 2px #172033,
+         2px  2px 2px #172033,
+         0px  3px 5px #000;
+
+    pointer-events: none;
+    z-index: 4;
+}
+
+
+/* =========================
    DARK GAME SECTION
-------------------------- */
+========================= */
 
 .games-area {
     background: #0F141F;
     color: #DCE2EF;
+
     padding: 35px 30px 50px;
+
     min-height: 300px;
 }
+
+/* SELECTED GAME DESCRIPTION */
 
 .game-description,
 .game-section {
@@ -162,9 +227,12 @@ h1 {
 
 .game-description {
     display: none;
+
     background: #202A3C;
+
     padding: 22px 25px;
     margin-bottom: 35px;
+
     border-left: 4px solid #F4EBDD;
     border-radius: 4px;
 }
@@ -183,9 +251,16 @@ h1 {
     margin-bottom: 0;
 }
 
+
+/* =========================
+   INDIVIDUAL GAME SECTIONS
+========================= */
+
 .game-section {
     display: none;
+
     padding-top: 15px;
+
     border-top: 1px solid #394253;
 }
 
@@ -207,6 +282,7 @@ h1 {
     display: block;
     max-width: 100%;
     height: auto;
+
     border-radius: 5px;
     margin: 20px 0;
 }
@@ -220,9 +296,9 @@ h1 {
 }
 
 
-/* -------------------------
+/* =========================
    ANIMATION
-------------------------- */
+========================= */
 
 @keyframes fadeIn {
     from {
@@ -237,22 +313,24 @@ h1 {
 }
 
 
-/* -------------------------
+/* =========================
    FOOTER
-------------------------- */
+========================= */
 
 footer {
     background: #0F141F;
     color: #AAB6CC;
+
     text-align: center;
     padding: 20px;
+
     font-size: 13px;
 }
 
 
-/* -------------------------
-   MOBILE
-------------------------- */
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
 
 @media (max-width: 700px) {
 
@@ -272,9 +350,20 @@ footer {
         padding: 25px 18px 40px;
     }
 
+    .game-marker {
+        width: 58px;
+        height: 58px;
+        padding: 5px;
+    }
+
     .game-marker.active {
-        width: 60px;
-        height: 60px;
+        width: 88px;
+        height: 88px;
+    }
+
+    .marker-label {
+        font-size: 13px;
+        max-width: 120px;
     }
 
 }
@@ -320,7 +409,7 @@ footer {
 
 
     <!-- =========================
-         INTERACTIVE SCOTLAND MAP
+         SCOTLAND MAP
     ========================= -->
 
     <div class="map-container">
@@ -332,26 +421,11 @@ footer {
         >
 
 
-        <!-- FORZA HORIZON 4 -->
-
-        <button
-            class="game-marker"
-            style="left: 62%; top: 68%;"
-            data-game="forza"
-            data-title="Forza Horizon 4"
-            data-description="Explore how Forza Horizon 4 recreates Edinburgh and the surrounding Scottish countryside."
-            aria-label="Show Forza Horizon 4 information"
-            aria-pressed="false"
-        >
-            <img src="forza-icon.png" alt="">
-        </button>
-
-
         <!-- A HIGHLAND SONG -->
 
         <button
             class="game-marker"
-            style="left: 48%; top: 34%;"
+            style="left: 40%; top: 18%;"
             data-game="highland"
             data-title="A Highland Song"
             data-description="Discover how A Highland Song creates a fictionalised version of the Scottish Highlands."
@@ -359,6 +433,7 @@ footer {
             aria-pressed="false"
         >
             <img src="highland-song-icon.png" alt="">
+            <span class="marker-label">A Highland Song</span>
         </button>
 
 
@@ -366,7 +441,7 @@ footer {
 
         <button
             class="game-marker"
-            style="left: 51%; top: 43%;"
+            style="left: 16%; top: 38%;"
             data-game="uncharted"
             data-title="Uncharted 4: A Thief's End"
             data-description="Examine the Scottish setting in Uncharted 4 and its visual similarities to real locations."
@@ -374,6 +449,7 @@ footer {
             aria-pressed="false"
         >
             <img src="uncharted-icon.png" alt="">
+            <span class="marker-label">Uncharted 4</span>
         </button>
 
 
@@ -381,7 +457,7 @@ footer {
 
         <button
             class="game-marker"
-            style="left: 70%; top: 59%;"
+            style="left: 86%; top: 56%;"
             data-game="townfall"
             data-title="Silent Hill: Townfall"
             data-description="Explore the influence of Fife's coastal towns on Silent Hill: Townfall."
@@ -389,6 +465,23 @@ footer {
             aria-pressed="false"
         >
             <img src="townfall-icon.png" alt="">
+            <span class="marker-label">Silent Hill: Townfall</span>
+        </button>
+
+
+        <!-- FORZA HORIZON 4 -->
+
+        <button
+            class="game-marker"
+            style="left: 78%; top: 77%;"
+            data-game="forza"
+            data-title="Forza Horizon 4"
+            data-description="Explore how Forza Horizon 4 recreates Edinburgh and the surrounding Scottish countryside."
+            aria-label="Show Forza Horizon 4 information"
+            aria-pressed="false"
+        >
+            <img src="forza-icon.png" alt="">
+            <span class="marker-label">Forza Horizon 4</span>
         </button>
 
     </div>
@@ -525,7 +618,7 @@ markers.forEach(marker => {
 
     marker.addEventListener("click", () => {
 
-        // Clear previous marker selection
+        // Remove previous marker selection
 
         markers.forEach(item => {
             item.classList.remove("active");
@@ -533,7 +626,7 @@ markers.forEach(marker => {
         });
 
 
-        // Select clicked marker
+        // Enlarge selected marker
 
         marker.classList.add("active");
         marker.setAttribute("aria-pressed", "true");
