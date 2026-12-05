@@ -43,11 +43,14 @@ p {
    flourish
 ========================= */
 
- .flourish-container {
+.flourish-container {
     display: flex;
     gap: 20px;
     align-items: stretch;
     width: 100%;
+    position: relative;
+    margin-bottom: 40px;
+    clear: both;
 }
 
 .flourish-item:first-child {
@@ -65,7 +68,10 @@ p {
     height: 500px;
 }
 
-/* Mobile layout */
+.flourish-fallback {
+    display: none;
+}
+
 @media (max-width: 700px) {
     .flourish-container {
         flex-direction: column;
