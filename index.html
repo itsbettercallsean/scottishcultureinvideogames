@@ -43,6 +43,33 @@ p {
    OPENING SECTION
 ========================= */
 
+   .flourish-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.flourish-item {
+    flex: 1;
+    min-width: 0;
+}
+
+.flourish-item .flourish-embed {
+    width: 100%;
+}
+
+/* Stack them on smaller screens */
+@media (max-width: 700px) {
+    .flourish-container {
+        flex-direction: column;
+    }
+
+    .flourish-item {
+        width: 100%;
+    }
+}
+
 .opening {
     background: #5870ae;
     color: #F4EBDD;
@@ -565,8 +592,27 @@ footer {
             Examine the game's Scottish environments and compare
             their appearance with real-world locations.
         </p>
-       <div class="flourish-embed flourish-photo-slider" data-src="visualisation/31154320"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31154320/thumbnail" width="100%" alt="photo-slider visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31154320"><a href="https://public.flourish.studio/visualisation/31154320/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31154320/visualisation.json?ref=embed-script</a></div>
-       <div class="flourish-embed flourish-photo-slider" data-src="visualisation/31154365"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31154365/thumbnail" width="100%" alt="photo-slider visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31154365"><a href="https://public.flourish.studio/visualisation/31154365/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31154365/visualisation.json?ref=embed-script</a></div>
+      <div class="flourish-container">
+
+    <div class="flourish-item">
+        <div class="flourish-embed flourish-photo-slider" data-src="visualisation/31154320">
+            <script src="https://public.flourish.studio/resources/embed.js"></script>
+            <noscript>
+                <img src="https://public.flourish.studio/visualisation/31154320/thumbnail" width="100%" alt="photo-slider visualization" />
+            </noscript>
+        </div>
+    </div>
+
+    <div class="flourish-item">
+        <div class="flourish-embed flourish-photo-slider" data-src="visualisation/31154365">
+            <script src="https://public.flourish.studio/resources/embed.js"></script>
+            <noscript>
+                <img src="https://public.flourish.studio/visualisation/31154365/thumbnail" width="100%" alt="photo-slider visualization" />
+            </noscript>
+        </div>
+    </div>
+
+</div>
 <div class="flourish-embed flourish-photo-slider" data-src="visualisation/31154186"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31154186/thumbnail" width="100%" alt="photo-slider visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31154186"><a href="https://public.flourish.studio/visualisation/31154186/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31154186/visualisation.json?ref=embed-script</a></div>
     </section>
 
