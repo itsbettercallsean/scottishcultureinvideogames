@@ -40,26 +40,32 @@ p {
 
 
 /* =========================
-   OPENING SECTION
+   flourish
 ========================= */
 
-   .flourish-container {
+ .flourish-container {
     display: flex;
     gap: 20px;
-    align-items: flex-start;
+    align-items: stretch;
     width: 100%;
 }
 
-.flourish-item {
-    flex: 1;
+.flourish-item:first-child {
+    flex: 1.2;
+    min-width: 0;
+}
+
+.flourish-item:last-child {
+    flex: 0.8;
     min-width: 0;
 }
 
 .flourish-item .flourish-embed {
     width: 100%;
+    height: 500px;
 }
 
-/* Stack them on smaller screens */
+/* Mobile layout */
 @media (max-width: 700px) {
     .flourish-container {
         flex-direction: column;
@@ -69,6 +75,10 @@ p {
         width: 100%;
     }
 }
+
+   /* =========================
+   OPENING SECTION
+========================= */
 
 .opening {
     background: #5870ae;
