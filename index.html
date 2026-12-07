@@ -931,15 +931,17 @@ markers.forEach(marker => {
 </script>
 
 
-/* =========================
-   CULTURE COMPARISON SCRIPT
-========================= */
-<script> 
-   
+
+<!-- =========================
+     CULTURE COMPARISON SCRIPT
+========================= -->
+
+<script>
+
 const cultureRankings = {
     locations: [
         "Forza Horizon 4 5/5",
-        "A Highland Song 5/5 ",
+        "A Highland Song 5/5",
         "Silent Hill: Townfall 4/5",
         "Uncharted 4 4/5"
     ],
@@ -947,24 +949,22 @@ const cultureRankings = {
     architecture: [
         "Forza Horizon 4 5/5",
         "A Highland Song 4/5",
-        "Silent Hill: Townfall 4/5"
-        "Uncharted 4/5",
-        
+        "Silent Hill: Townfall 4/5",
+        "Uncharted 4"
     ],
 
     music: [
-        "A Highland Song",
-        "Forza Horizon 4",
-        "Uncharted 4",
-        "Silent Hill: Townfall"
+        "A Highland Song 5/5",
+        "Forza Horizon 4 1/5",
+        "Uncharted 4 0/5",
+        "Silent Hill: Townfall 0/5"
     ],
 
     folklore: [
         "A Highland Song 5/5",
         "Silent Hill: Townfall 4/5",
-        "Uncharted 4 3/5" 
-        "Forza Horizon 4 0/5",
-        
+        "Uncharted 4 3/5",
+        "Forza Horizon 4 0/5"
     ],
 
     characters: [
@@ -974,18 +974,16 @@ const cultureRankings = {
         "Uncharted 4 0/5"
     ],
 
-   ambience: [
+    ambience: [
         "A Highland Song 5/5",
-        "Uncharted 4 5/5"
+        "Uncharted 4 5/5",
         "Silent Hill: Townfall 4/5",
-        "Forza Horizon 4 4/5",
-       
-
+        "Forza Horizon 4 4/5"
+    ]
 };
 
 const cultureSelect = document.getElementById("culture-select");
 const cultureResults = document.getElementById("culture-ranking-results");
-
 
 function updateCultureRanking() {
 
@@ -998,13 +996,14 @@ function updateCultureRanking() {
         </div>
     `).join("");
 
-    
 }
 
 cultureSelect.addEventListener("change", updateCultureRanking);
 
 updateCultureRanking();
-</script> 
+
+</script>
+
    
 </body>
 </html>
