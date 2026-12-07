@@ -637,7 +637,41 @@ footer {
 
     <div id="culture-ranking-results"></div>
 
- 
+ <!-- DATAWRAPPER CULTURE COMPARISON CHART -->
+<div class="culture-datawrapper">
+    <iframe
+        title="What game represents Scottish Culture the best?"
+        aria-label="Bar Chart"
+        id="datawrapper-chart-mcICF"
+        src="https://datawrapper.dwcdn.net/mcICF/1/"
+        scrolling="no"
+        frameborder="0"
+        style="width: 0; min-width: 100% !important; border: none;"
+        height="235"
+        data-external="1">
+    </iframe>
+</div>
+
+<script type="text/javascript">
+(function(){
+    function e(){
+        window.addEventListener('message', function(e){
+            if(e.data['datawrapper-height'] !== undefined){
+                var t = document.querySelectorAll('iframe');
+                for(var n in e.data['datawrapper-height']){
+                    for(var r = 0, i; i = t[r]; r++){
+                        if(i.contentWindow === e.source){
+                            var a = e.data['datawrapper-height'][n] + 'px';
+                            i.style.height = a;
+                        }
+                    }
+                }
+            }
+        });
+    }
+    e();
+})();
+</script>
 
 </section>
 
@@ -907,7 +941,7 @@ const cultureRankings = {
     music: [
         "A Highland Song 5/5",
         "Forza Horizon 4 1/5",
-        "Uncharted 4 1/5 ",
+        "Uncharted 4 0/5 ",
         "Silent Hill: Townfall 0/5"
     ],
 
