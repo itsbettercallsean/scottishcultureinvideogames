@@ -373,7 +373,105 @@ footer {
     font-size: 13px;
 }
 
+/* =========================
+   CULTURE COMPARISON
+========================= */
 
+.culture-ranking {
+    background: #202A3C;
+    color: #F4EBDD;
+    padding: 35px 30px;
+    margin: 0 auto 50px;
+    max-width: 1100px;
+    border-radius: 5px;
+}
+
+.culture-ranking h2 {
+    color: #F4EBDD;
+    margin-top: 0;
+}
+
+.culture-ranking p {
+    color: #DCE2EF;
+}
+
+.culture-selector {
+    margin: 25px 0 30px;
+}
+
+.culture-selector label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.culture-selector select {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 16px;
+    color: #F4EBDD;
+    background: #0F141F;
+    border: 1px solid #AAB6CC;
+    border-radius: 4px;
+}
+
+.culture-ranking-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #39465C;
+}
+
+.culture-ranking-number {
+    min-width: 35px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.culture-ranking-game {
+    font-weight: 600;
+}
+
+.culture-chart {
+    margin-top: 35px;
+}
+
+.culture-chart h3 {
+    color: #F4EBDD;
+}
+
+.culture-bar-row {
+    margin: 18px 0;
+}
+
+.culture-bar-label {
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.culture-bar-track {
+    height: 15px;
+    background: #39465C;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.culture-bar-fill {
+    height: 100%;
+    background: #AAB6CC;
+    border-radius: 3px;
+}
+
+@media (max-width: 700px) {
+    .culture-ranking {
+        margin: 0 18px 35px;
+        padding: 25px 20px;
+    }
+}
+   
 /* =========================
    MOBILE RESPONSIVENESS
 ========================= */
@@ -539,7 +637,41 @@ footer {
 
 </div>
 
+<!-- =========================
+     SCOTTISH CULTURE COMPARISON
+========================= -->
 
+<section class="culture-ranking">
+
+    <h2>How do the games represent Scottish culture?</h2>
+
+    <p>
+        Select an element of Scottish culture to compare how each game represents it.
+    </p>
+
+    <div class="culture-selector">
+        <label for="culture-select">Choose a cultural element</label>
+
+        <select id="culture-select">
+            <option value="locations">Locations and landscape</option>
+            <option value="architecture">Architecture and heritage</option>
+            <option value="music">Scottish music</option>
+            <option value="folklore">Folklore and storytelling</option>
+            <option value="characters">Scottish characters and NPCs</option>
+            <option value="language">Language, accent and dialect</option>
+            <option value="community">Working life and communities</option>
+            <option value="atmosphere">Weather and atmosphere</option>
+        </select>
+    </div>
+
+    <div id="culture-ranking-results"></div>
+
+    <div class="culture-chart">
+        <h3>Ranking comparison</h3>
+        <div id="culture-ranking-bars"></div>
+    </div>
+
+</section>
 
 <!-- =========================
      GAME CONTENT
@@ -782,6 +914,97 @@ markers.forEach(marker => {
 
 </script>
 
+
+/* =========================
+   CULTURE COMPARISON SCRIPT
+========================= */
+
+const cultureRankings = {
+    locations: [
+        "Forza Horizon 4",
+        "A Highland Song",
+        "Silent Hill: Townfall",
+        "Uncharted 4"
+    ],
+
+    architecture: [
+        "Forza Horizon 4",
+        "A Highland Song",
+        "Uncharted 4",
+        "Silent Hill: Townfall"
+    ],
+
+    music: [
+        "A Highland Song",
+        "Forza Horizon 4",
+        "Uncharted 4",
+        "Silent Hill: Townfall"
+    ],
+
+    folklore: [
+        "A Highland Song",
+        "Silent Hill: Townfall",
+        "Forza Horizon 4",
+        "Uncharted 4"
+    ],
+
+    characters: [
+        "A Highland Song",
+        "Silent Hill: Townfall",
+        "Forza Horizon 4",
+        "Uncharted 4"
+    ],
+
+    language: [
+        "A Highland Song",
+        "Silent Hill: Townfall",
+        "Forza Horizon 4",
+        "Uncharted 4"
+    ],
+
+    community: [
+        "Silent Hill: Townfall",
+        "A Highland Song",
+        "Forza Horizon 4",
+        "Uncharted 4"
+    ],
+
+    atmosphere: [
+        "A Highland Song",
+        "Silent Hill: Townfall",
+        "Uncharted 4",
+        "Forza Horizon 4"
+    ]
+};
+
+const cultureSelect = document.getElementById("culture-select");
+const cultureResults = document.getElementById("culture-ranking-results");
+const cultureBars = document.getElementById("culture-ranking-bars");
+
+function updateCultureRanking() {
+
+    const games = cultureRankings[cultureSelect.value];
+
+    cultureResults.innerHTML = games.map((game, index) => `
+        <div class="culture-ranking-item">
+            <span class="culture-ranking-number">${index + 1}.</span>
+            <span class="culture-ranking-game">${game}</span>
+        </div>
+    `).join("");
+
+    cultureBars.innerHTML = games.map((game, index) => `
+        <div class="culture-bar-row">
+            <div class="culture-bar-label">${game}</div>
+            <div class="culture-bar-track">
+                <div class="culture-bar-fill" style="width: 100%;"></div>
+            </div>
+        </div>
+    `).join("");
+}
+
+cultureSelect.addEventListener("change", updateCultureRanking);
+
+updateCultureRanking();
 
 </body>
 </html>
