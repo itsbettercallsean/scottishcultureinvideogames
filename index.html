@@ -435,35 +435,7 @@ footer {
     font-weight: 600;
 }
 
-.culture-chart {
-    margin-top: 35px;
-}
 
-.culture-chart h3 {
-    color: #F4EBDD;
-}
-
-.culture-bar-row {
-    margin: 18px 0;
-}
-
-.culture-bar-label {
-    margin-bottom: 7px;
-    font-size: 14px;
-}
-
-.culture-bar-track {
-    height: 15px;
-    background: #39465C;
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-.culture-bar-fill {
-    height: 100%;
-    background: #AAB6CC;
-    border-radius: 3px;
-}
 
 @media (max-width: 700px) {
     .culture-ranking {
@@ -666,10 +638,7 @@ footer {
 
     <div id="culture-ranking-results"></div>
 
-    <div class="culture-chart">
-        <h3>Ranking comparison</h3>
-        <div id="culture-ranking-bars"></div>
-    </div>
+ 
 
 </section>
 
@@ -980,7 +949,7 @@ const cultureRankings = {
 
 const cultureSelect = document.getElementById("culture-select");
 const cultureResults = document.getElementById("culture-ranking-results");
-const cultureBars = document.getElementById("culture-ranking-bars");
+
 
 function updateCultureRanking() {
 
@@ -993,14 +962,7 @@ function updateCultureRanking() {
         </div>
     `).join("");
 
-    cultureBars.innerHTML = games.map((game, index) => `
-        <div class="culture-bar-row">
-            <div class="culture-bar-label">${game}</div>
-            <div class="culture-bar-track">
-                <div class="culture-bar-fill" style="width: 100%;"></div>
-            </div>
-        </div>
-    `).join("");
+    
 }
 
 cultureSelect.addEventListener("change", updateCultureRanking);
