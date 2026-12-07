@@ -623,71 +623,7 @@ footer {
 
 </div>
 
-<!-- =========================
-     SCOTTISH CULTURE COMPARISON
-========================= -->
 
-<section class="culture-ranking">
-
-    <h2>How well does these games represent aspects of Scottish culture?</h2>
-
-    <p>
-        Select an element of Scottish culture to compare how each game represents it.
-    </p>
-
-    <div class="culture-selector">
-        <label for="culture-select">Choose a cultural element</label>
-
-        <select id="culture-select">
-            <option value="locations">Locations and landscape</option>
-            <option value="architecture">Architecture and heritage</option>
-            <option value="music">Scottish music</option>
-            <option value="folklore">Folklore and storytelling</option>
-            <option value="characters">Scottish characters and NPCs</option>
-            <option value="ambience">Ambience</option>
-       
-        </select>
-    </div>
-
-    <div id="culture-ranking-results"></div>
-
- <!-- DATAWRAPPER CULTURE COMPARISON CHART -->
-<div class="culture-datawrapper">
-    <iframe
-        title="What game represents Scottish Culture the best?"
-        aria-label="Bar Chart"
-        id="datawrapper-chart-mcICF"
-        src="https://datawrapper.dwcdn.net/mcICF/1/"
-        scrolling="no"
-        frameborder="0"
-        style="width: 0; min-width: 100% !important; border: none;"
-        height="235"
-        data-external="1">
-    </iframe>
-</div>
-
-<script type="text/javascript">
-(function(){
-    function e(){
-        window.addEventListener('message', function(e){
-            if(e.data['datawrapper-height'] !== undefined){
-                var t = document.querySelectorAll('iframe');
-                for(var n in e.data['datawrapper-height']){
-                    for(var r = 0, i; i = t[r]; r++){
-                        if(i.contentWindow === e.source){
-                            var a = e.data['datawrapper-height'][n] + 'px';
-                            i.style.height = a;
-                        }
-                    }
-                }
-            }
-        });
-    }
-    e();
-})();
-</script>
-
-</section>
 
 <!-- =========================
      GAME CONTENT
@@ -856,11 +792,7 @@ footer {
 </div>
 
 
-<!-- FOOTER -->
 
-<footer>
-    202214729
-</footer>
 
 
 
@@ -930,7 +862,71 @@ markers.forEach(marker => {
 
 </script>
 
+<!-- =========================
+     SCOTTISH CULTURE COMPARISON
+========================= -->
 
+<section class="culture-ranking">
+
+    <h2>How well does these games represent aspects of Scottish culture?</h2>
+
+    <p>
+        Select an element of Scottish culture to compare how each game represents it.
+    </p>
+
+    <div class="culture-selector">
+        <label for="culture-select">Choose a cultural element</label>
+
+        <select id="culture-select">
+            <option value="locations">Locations and landscape</option>
+            <option value="architecture">Architecture and heritage</option>
+            <option value="music">Scottish music</option>
+            <option value="folklore">Folklore and storytelling</option>
+            <option value="characters">Scottish characters and NPCs</option>
+            <option value="ambience">Ambience</option>
+       
+        </select>
+    </div>
+
+    <div id="culture-ranking-results"></div>
+
+ <!-- DATAWRAPPER CULTURE COMPARISON CHART -->
+<div class="culture-datawrapper">
+    <iframe
+        title="What game represents Scottish Culture the best?"
+        aria-label="Bar Chart"
+        id="datawrapper-chart-mcICF"
+        src="https://datawrapper.dwcdn.net/mcICF/1/"
+        scrolling="no"
+        frameborder="0"
+        style="width: 0; min-width: 100% !important; border: none;"
+        height="235"
+        data-external="1">
+    </iframe>
+</div>
+
+<script type="text/javascript">
+(function(){
+    function e(){
+        window.addEventListener('message', function(e){
+            if(e.data['datawrapper-height'] !== undefined){
+                var t = document.querySelectorAll('iframe');
+                for(var n in e.data['datawrapper-height']){
+                    for(var r = 0, i; i = t[r]; r++){
+                        if(i.contentWindow === e.source){
+                            var a = e.data['datawrapper-height'][n] + 'px';
+                            i.style.height = a;
+                        }
+                    }
+                }
+            }
+        });
+    }
+    e();
+})();
+</script>
+
+</section>
 
 <!-- =========================
      CULTURE COMPARISON SCRIPT
@@ -1021,6 +1017,11 @@ Despite Scotland's established position in the global games industry, its presen
 
 <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 
+   <!-- FOOTER -->
+
+<footer>
+    202214729
+</footer>
    
 </body>
 </html>
